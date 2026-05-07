@@ -1,19 +1,20 @@
   <script setup>
-  import RankingView from './RankingView.vue';
+  import { ref } from 'vue';
+  import RankingView from './RankingPage/RankingView.vue';
+
+  const sidebarItems = ref([
+    { label: 'E' },
+    { label: '1' },
+    { label: '2' },
+  ]);
   </script>
 
   <template>
     <div class="outer-frame">
       <div class="sidebar-container">
           <aside class="sidebar">
-            <section>
-              <h2>E</h2>
-            </section>
-            <section>
-              <h2>1</h2>
-            </section>
-            <section>
-              <h2>2</h2>
+            <section v-for="item in sidebarItems" :key="item.label">
+              <h2>{{ item.label }}</h2>
             </section>
           </aside>
         </div>
